@@ -1,0 +1,2 @@
+m*.glb: reconstrucciones en 3D de productos del catálogo hechas a partir de su foto con TRELLIS (Microsoft, MIT). El diseño de cada mueble y su foto son de su marca; aquí sirven para ver cómo queda en casa.
+d-*.glb: modelos de Poly Haven (https://polyhaven.com), licencia CC0 1.0.

@@ -1,0 +1,1 @@
+limpia.tza: pesos rt_hdr_calb_cnrm_large de Intel Open Image Denoise (https://github.com/RenderKit/oidn-weights), licencia Apache 2.0.

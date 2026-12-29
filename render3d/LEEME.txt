@@ -1,0 +1,24 @@
+ESCENA PARA RENDERIZAR EN UN ORDENADOR
+
+Qué hay aquí
+  escena.glb    Todo el piso con muebles, materiales, texturas y una cámara por estancia. En metros.
+  escena.usdz   Lo mismo en USD.
+  obj/          Lo mismo en OBJ, para programas que no abren los anteriores.
+  escena.json   Dónde están las ventanas, los focos y el sol a la hora elegida.
+  fuera.webp    Lo que se ve por las ventanas (Poly Haven, CC0).
+
+Lo más rápido: Blender, que es gratis
+  1. Instala Blender desde https://www.blender.org/download/
+  2. Descomprime esta carpeta y abre "Renderizar (Windows).cmd".
+     En Mac o Linux:  blender -b -P renderizar_en_blender.py
+  3. Las imágenes, en 4K, quedan en la carpeta "renders".
+  Para retocar la escena antes:  blender -P renderizar_en_blender.py -- --montar
+
+Otros programas
+  Abren escena.glb: Unreal Engine, Twinmotion, Lumion (2024 o posterior), KeyShot, SketchUp y Rhino 8.
+  Abren escena.usdz: KeyShot, Cinema 4D, Houdini, NVIDIA Omniverse y el visor de iPhone y iPad.
+  Maya y 3ds Max lo abren con su complemento de USD.
+  3ds Max con V-Ray o Corona: también obj/escena.obj, unidades en metros, eje Y hacia arriba.
+  Las luces de Blender las pone el script. En los demás, usa el sol y el cielo del propio programa.
+
+Los modelos y las fotos de los muebles son de sus marcas: sirven para presentar el proyecto, no para revenderlos.
