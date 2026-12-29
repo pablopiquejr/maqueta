@@ -1,0 +1,9 @@
+Texturas de Poly Haven (https://polyhaven.com), licencia CC0 1.0.
+planks: laminate_floor_02
+oak: oak_veneer_03
+walnut: american_walnut_veneer
+linen: rough_linen
+pile: curly_teddy_natural
+plaster: painted_plaster_wall
+cement: scuffed_cement
+espiga: herringbone_parquet
