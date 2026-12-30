@@ -1,0 +1,44 @@
+{
+  "appId": "app.maqueta.escritorio",
+  "productName": "Maqueta",
+  "copyright": "Maqueta",
+  "electronVersion": "45.8.2",
+  "electronLanguages": [
+    "es",
+    "en-US"
+  ],
+  "npmRebuild": false,
+  "compression": "normal",
+  "directories": {
+    "output": "../salida"
+  },
+  "files": [
+    "**/*"
+  ],
+  "extraResources": [
+    {
+      "from": "../dist",
+      "to": "dist"
+    }
+  ],
+  "win": {
+    "target": "nsis",
+    "icon": "../icono.png",
+    "artifactName": "Maqueta-Windows.${ext}"
+  },
+  "nsis": {
+    "oneClick": true,
+    "perMachine": false,
+    "shortcutName": "Maqueta",
+    "deleteAppDataOnUninstall": false,
+    "installerLanguages": [
+      "es_ES"
+    ],
+    "language": "3082"
+  },
+  "publish": {
+    "provider": "github",
+    "owner": "pablopiquejr",
+    "repo": "maqueta"
+  }
+}

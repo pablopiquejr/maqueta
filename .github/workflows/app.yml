@@ -1,0 +1,40 @@
+name: App de Windows
+# Esta rama la escribe scripts/publicar-windows.mjs con la app ya compilada. Aquí se hace el instalador, se comprueba y se publica.
+on:
+  push:
+    branches: [windows]
+permissions:
+  contents: write
+concurrency:
+  group: windows
+  cancel-in-progress: false
+jobs:
+  app:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - name: Hacer el instalador
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npx --yes electron-builder@26.18.0 --win --x64 --projectDir app --config ../builder.json --publish never
+          if ($LASTEXITCODE) { exit 1 }
+          Get-ChildItem salida -File | Select-Object Name, Length
+      - name: Instalarla y ver que arranca
+        run: ./comprobar.ps1 -Instalador salida/Maqueta-Windows.exe
+      - name: Publicarla
+        run: |
+          $v = (Get-Content version.txt).Trim()
+          gh release create "v$v" salida/Maqueta-Windows.exe salida/Maqueta-Windows.exe.blockmap salida/latest.yml --title "Maqueta $v" --notes "La app instalada se actualiza sola." --target main --latest
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Una versión anterior se pone al día sola
+        run: ./comprobar.ps1 -Desde anterior
