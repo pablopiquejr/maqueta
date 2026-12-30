@@ -1,0 +1,3 @@
+Acabados de tablero dibujados por scripts/build-tableros.mjs. Parten de texturas con licencia CC0 1.0:
+Poly Haven (https://polyhaven.com): oak_wood_planks, laminate_floor, white_maple_veneer
+ambientCG (https://ambientcg.com): Marble014, Marble016
